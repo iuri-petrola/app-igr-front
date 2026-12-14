@@ -1,3 +1,4 @@
+import { MembroItem } from './membro-api.service';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -16,20 +17,11 @@ export type EventoItem = {
   linkInscricao?: string;
 };
 
-export type UsuarioItem = {
-  id: number;
-  nome: string;
-  celular: string;
-  email: string | null;
-};
-
-export type UsuarioResumo = Pick<UsuarioItem, 'id' | 'nome'>;
-
 export type InscricaoEventoItem = {
   id: number;
   nome: string;
   createdAt: string;
-  usuario: UsuarioItem | null;
+  usuario: MembroItem | null;
 };
 
 @Injectable({ providedIn: 'root' })
@@ -68,18 +60,6 @@ export class EventoApiService {
     prazoInscricao: string | null;
   }): Observable<EventoItem> {
     return this.http.post<EventoItem>(`${this.baseUrl}/admin/eventos`, payload);
-  }
-
-  getUsuariosAdmin(): Observable<UsuarioItem[]> {
-    return this.http.get<UsuarioItem[]>(`${this.baseUrl}/admin/usuarios`);
-  }
-
-  createUsuario(payload: { nome: string; celular: string; email: string }): Observable<UsuarioItem> {
-    return this.http.post<UsuarioItem>(`${this.baseUrl}/admin/usuarios`, payload);
-  }
-
-  buscarUsuarios(nome: string): Observable<UsuarioResumo[]> {
-    return this.http.get<UsuarioResumo[]>(`${this.baseUrl}/usuarios/busca?nome=${encodeURIComponent(nome)}`);
   }
 
   getInscricoesEvento(eventoId: number): Observable<InscricaoEventoItem[]> {

@@ -1,11 +1,11 @@
 import { Routes } from '@angular/router';
-import { HomeComponent } from './pages/home/home.component';
 import { KoynoniaComponent } from './pages/koynonia/koynonia.component';
 import { PossoOrarPorVoceComponent } from './pages/posso-orar-por-voce/posso-orar-por-voce.component';
 import { PedidosComponent } from './pages/pedidos/pedidos.component';
 import { FotosComponent } from './pages/fotos/fotos.component';
-import { BioComponent } from './pages/bio/bio.component';
-import { ContatoComponent } from './pages/contato/contato.component';
+import { SobreNosComponent } from './pages/sobre-nos/sobre-nos.component';
+import { HomeComponent } from './pages/home/home.component';
+import { LoginComponent } from './pages/login/login.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { AdminMidiasComponent } from './pages/admin-midias/admin-midias.component';
 import { AdminPedidosComponent } from './pages/admin-pedidos/admin-pedidos.component';
@@ -17,7 +17,8 @@ import { adminAuthGuard } from './guards/admin-auth.guard';
 import { adminRedirectGuard } from './guards/admin-redirect.guard';
 
 export const routes: Routes = [
-  { path: '', component: HomeComponent },
+  { path: '', component: HomeComponent, pathMatch: 'full' },
+  { path: 'login', component: LoginComponent },
   { path: 'koynonia', component: KoynoniaComponent },
   { path: 'posso-orar-por-voce', component: PossoOrarPorVoceComponent },
   { path: 'pedido-de-oracao', component: PedidosComponent },
@@ -37,8 +38,9 @@ export const routes: Routes = [
     component: FotosComponent,
     data: { ministerio: 'geral', ministerioNome: 'Geral' }
   },
-  { path: 'bio', component: BioComponent },
-  { path: 'contato', component: ContatoComponent },
+  { path: 'sobre-nos', component: SobreNosComponent },
+  { path: 'bio', redirectTo: '/sobre-nos', pathMatch: 'full' },
+  { path: 'contato', redirectTo: '/sobre-nos#contato', pathMatch: 'full' },
   { path: 'eventos', component: EventosComponent },
   { path: 'eventos/:id/inscricao', component: InscricaoEventoComponent },
   { path: 'admin', canActivate: [adminRedirectGuard], pathMatch: 'full', children: [] },

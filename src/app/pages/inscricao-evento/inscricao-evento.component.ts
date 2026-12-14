@@ -1,14 +1,15 @@
+import { MembroApiService, MembroResumo } from '../../services/membro-api.service';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { EventoApiService, EventoItem, UsuarioResumo } from '../../services/evento-api.service';
+import { EventoApiService, EventoItem } from '../../services/evento-api.service';
 
 type ParticipanteForm = {
   nome: string;
   usuarioId: number | null;
-  sugestoes: UsuarioResumo[];
+  sugestoes: MembroResumo[];
   pesquisando: boolean;
 };
 
@@ -30,6 +31,7 @@ export class InscricaoEventoComponent implements OnInit, OnDestroy {
 
   constructor(
     private readonly route: ActivatedRoute,
+    private readonly membroApi: MembroApiService,
     private readonly eventoApi: EventoApiService
   ) {}
 
@@ -130,7 +132,7 @@ export class InscricaoEventoComponent implements OnInit, OnDestroy {
 
     participante.pesquisando = true;
     this.buscaTimers[index] = setTimeout(() => {
-      this.eventoApi.buscarUsuarios(participante.nome.trim()).subscribe({
+      this.membroApi.buscarMembros(participante.nome.trim()).subscribe({
         next: (usuarios) => {
           participante.sugestoes = usuarios;
           participante.pesquisando = false;
@@ -143,7 +145,7 @@ export class InscricaoEventoComponent implements OnInit, OnDestroy {
     }, 350);
   }
 
-  selecionarUsuario(index: number, usuario: UsuarioResumo): void {
+  selecionarUsuario(index: number, usuario: MembroResumo): void {
     const participante = this.participantes[index];
     participante.nome = usuario.nome;
     participante.usuarioId = usuario.id;

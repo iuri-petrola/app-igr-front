@@ -8,23 +8,6 @@
       </span>
     </a>
 
-    <nav class="nav" aria-label="Navegação principal">
-      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Início</a>
-      <details #menuMinisterios class="menu-dropdown" routerLinkActive="active">
-        <summary>Ministérios <span aria-hidden="true">⌄</span></summary>
-        <div class="submenu">
-          <a routerLink="/posso-orar-por-voce" routerLinkActive="active" (click)="fecharMenuMinisterios()">
-            Posso Orar por Você
-          </a>
-          <a routerLink="/koynonia" routerLinkActive="active" (click)="fecharMenuMinisterios()">
-            Koynonia
-          </a>
-        </div>
-      </details>
-      <a routerLink="/eventos" routerLinkActive="active">Eventos</a>
-      <a routerLink="/bio" routerLinkActive="active">Sobre nós</a>
-      <a routerLink="/contato" routerLinkActive="active">Contato</a>
-    </nav>
   </header>
 
   <main class="content">

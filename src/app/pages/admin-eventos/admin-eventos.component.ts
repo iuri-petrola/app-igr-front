@@ -1,3 +1,4 @@
+import { MembroApiService, MembroItem } from '../../services/membro-api.service';
 import { CommonModule } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
@@ -7,8 +8,7 @@ import { AdminAuthService } from '../../services/admin-auth.service';
 import {
   EventoApiService,
   EventoItem,
-  InscricaoEventoItem,
-  UsuarioItem
+  InscricaoEventoItem
 } from '../../services/evento-api.service';
 
 @Component({
@@ -19,7 +19,7 @@ import {
 })
 export class AdminEventosComponent implements OnInit {
   eventos: EventoItem[] = [];
-  usuarios: UsuarioItem[] = [];
+  usuarios: MembroItem[] = [];
   inscricoes: InscricaoEventoItem[] = [];
   eventoForm = { titulo: '', descricao: '', local: '', dataEvento: '', prazoInscricao: '' };
   usuarioForm = { nome: '', celular: '', email: '' };
@@ -33,6 +33,7 @@ export class AdminEventosComponent implements OnInit {
   erroInscricoes = '';
 
   constructor(
+    private readonly membroApi: MembroApiService,
     private readonly eventoApi: EventoApiService,
     private readonly authService: AdminAuthService,
     private readonly router: Router
@@ -49,7 +50,7 @@ export class AdminEventosComponent implements OnInit {
       return;
     }
 
-    this.eventoApi.createUsuario({
+    this.membroApi.cadastrarMembroAdmin({
       nome: this.usuarioForm.nome.trim(),
       celular: this.usuarioForm.celular.trim(),
       email: this.usuarioForm.email.trim()
@@ -152,7 +153,7 @@ export class AdminEventosComponent implements OnInit {
   }
 
   private carregarUsuarios(): void {
-    this.eventoApi.getUsuariosAdmin().subscribe({
+    this.membroApi.listarMembrosAdmin().subscribe({
       next: (usuarios) => (this.usuarios = usuarios),
       error: () => this.mostrarFeedbackUsuario('Erro ao carregar usuários.', true)
     });
