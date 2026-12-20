@@ -4,6 +4,7 @@ import { PossoOrarPorVoceComponent } from './pages/posso-orar-por-voce/posso-ora
 import { PedidosComponent } from './pages/pedidos/pedidos.component';
 import { FotosComponent } from './pages/fotos/fotos.component';
 import { SobreNosComponent } from './pages/sobre-nos/sobre-nos.component';
+import { ProgramacaoComponent } from './pages/programacao/programacao.component';
 import { HomeComponent } from './pages/home/home.component';
 import { LoginComponent } from './pages/login/login.component';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
@@ -39,6 +40,7 @@ export const routes: Routes = [
     data: { ministerio: 'geral', ministerioNome: 'Geral' }
   },
   { path: 'sobre-nos', component: SobreNosComponent },
+  { path: 'programacao', component: ProgramacaoComponent },
   { path: 'bio', redirectTo: '/sobre-nos', pathMatch: 'full' },
   { path: 'contato', redirectTo: '/sobre-nos#contato', pathMatch: 'full' },
   { path: 'eventos', component: EventosComponent },
