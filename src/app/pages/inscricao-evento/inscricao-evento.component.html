@@ -11,7 +11,11 @@
       <span *ngIf="evento.local">{{ evento.local }}</span>
     </div>
 
-    <form class="registration-form" (ngSubmit)="realizarInscricao()">
+    <p class="status" *ngIf="!aceitaInscricoes(evento)">
+      {{ evento.status === 'CANCELADO' ? 'Este evento foi cancelado.' : 'Este evento já foi realizado.' }}
+    </p>
+    <form class="registration-form" *ngIf="aceitaInscricoes(evento)"
+          (ngSubmit)="realizarInscricao()">
       <h2>Quem vai participar?</h2>
       <p>Informe o nome de cada pessoa que deseja inscrever neste evento.</p>
 

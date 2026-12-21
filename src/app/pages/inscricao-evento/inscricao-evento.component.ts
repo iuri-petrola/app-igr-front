@@ -4,7 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { EventoApiService, EventoItem } from '../../services/evento-api.service';
+import { aceitaInscricoes, eventoAberto, EventoApiService, EventoItem } from '../../services/evento-api.service';
 
 type ParticipanteForm = {
   nome: string;
@@ -20,6 +20,8 @@ type ParticipanteForm = {
   styleUrls: ['./inscricao-evento.component.scss']
 })
 export class InscricaoEventoComponent implements OnInit, OnDestroy {
+  readonly aceitaInscricoes = aceitaInscricoes;
+  readonly eventoAberto = eventoAberto;
   evento: EventoItem | null = null;
   participantes: ParticipanteForm[] = [this.criarParticipante()];
   carregando = true;

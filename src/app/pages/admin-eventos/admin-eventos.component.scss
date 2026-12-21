@@ -55,58 +55,8 @@
   font-family: Georgia, serif;
 }
 
-.registrations-panel {
-  grid-column: 1 / -1;
-}
-
-.registrations-heading {
-  display: flex;
-  justify-content: space-between;
-  gap: 24px;
-  align-items: end;
-}
-
-.registrations-heading p {
-  margin-bottom: 0;
-  color: #506b63;
-}
-
-.registrations-heading label {
-  width: min(380px, 100%);
-}
-
-.registrations-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-  gap: 9px;
-  margin: 18px 0 0;
-  padding: 0;
-  list-style-position: inside;
-}
-
-.registrations-list li {
-  padding: 12px;
-  border: 1px solid #e1ece8;
-  border-radius: 8px;
-  background: #fff;
-}
-
-.registrations-list div {
-  display: inline-block;
-  vertical-align: top;
-}
-
-.registrations-list strong,
-.registrations-list span,
-.registrations-list small {
-  display: block;
-}
-
-.registrations-list span,
-.registrations-list small {
-  margin-top: 3px;
-  color: #45625b;
-  font-size: 0.8rem;
+.panel .event-list-title {
+  margin-top: 24px;
 }
 
 .form {
@@ -177,6 +127,45 @@ button.secondary {
   background: #fff;
 }
 
+.event-status {
+  justify-self: end;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #e8eeeb;
+  color: #29443d;
+  font-size: 1.2rem;
+}
+
+.event-status.is-open {
+  background: #d8f0e4;
+  color: #145b4a;
+}
+
+.event-status.is-canceled,
+button.cancel-event {
+  background: #fbe7e7;
+  color: #8c2929;
+}
+
+.cancel-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 24px;
+  border: 1px solid #d8e5de;
+  border-radius: 12px;
+  color: #173d33;
+}
+
+.cancel-dialog::backdrop {
+  background: rgba(16, 42, 34, 0.5);
+}
+
+.cancel-dialog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
 .event-side {
   display: grid;
   justify-items: end;
@@ -243,11 +232,6 @@ button.secondary {
 @media (max-width: 820px) {
   .admin-grid {
     grid-template-columns: 1fr;
-  }
-
-  .registrations-heading {
-    align-items: stretch;
-    flex-direction: column;
   }
 
   .event-enrollments {

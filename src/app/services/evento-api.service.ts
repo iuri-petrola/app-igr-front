@@ -10,8 +10,8 @@ export type EventoItem = {
   descricao: string | null;
   local: string | null;
   dataEvento: string;
-  prazoInscricao: string | null;
-  inscricoesAbertas: boolean;
+  canceladoEm: string | null;
+  status: 'ABERTO' | 'REALIZADO' | 'CANCELADO';
   _count?: { inscricoes: number };
   inscricoes?: Array<{ nome: string }>;
   linkInscricao?: string;
@@ -57,13 +57,24 @@ export class EventoApiService {
     descricao: string;
     local: string;
     dataEvento: string;
-    prazoInscricao: string | null;
   }): Observable<EventoItem> {
     return this.http.post<EventoItem>(`${this.baseUrl}/admin/eventos`, payload);
+  }
+
+  cancelarEvento(id: number): Observable<void> {
+    return this.http.patch<void>(`${this.baseUrl}/admin/eventos/${id}/cancelamento`, {});
   }
 
   getInscricoesEvento(eventoId: number): Observable<InscricaoEventoItem[]> {
     return this.http.get<InscricaoEventoItem[]>(`${this.baseUrl}/admin/eventos/${eventoId}/inscricoes`);
   }
 
+}
+
+export function eventoAberto(evento: EventoItem): boolean {
+  return evento.status === 'ABERTO';
+}
+
+export function aceitaInscricoes(evento: EventoItem): boolean {
+  return eventoAberto(evento);
 }

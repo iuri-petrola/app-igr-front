@@ -11,6 +11,7 @@ import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { AdminMidiasComponent } from './pages/admin-midias/admin-midias.component';
 import { AdminPedidosComponent } from './pages/admin-pedidos/admin-pedidos.component';
 import { AdminLoginComponent } from './pages/admin-login/admin-login.component';
+import { AdminMembrosComponent } from './pages/admin-membros/admin-membros.component';
 import { AdminEventosComponent } from './pages/admin-eventos/admin-eventos.component';
 import { EventosComponent } from './pages/eventos/eventos.component';
 import { InscricaoEventoComponent } from './pages/inscricao-evento/inscricao-evento.component';
@@ -49,6 +50,7 @@ export const routes: Routes = [
   { path: 'admin/login', component: AdminLoginComponent },
   { path: 'admin/midias', component: AdminMidiasComponent, canActivate: [adminAuthGuard] },
   { path: 'admin/pedidos', component: AdminPedidosComponent, canActivate: [adminAuthGuard] },
+  { path: 'admin/membros', component: AdminMembrosComponent, canActivate: [adminAuthGuard] },
   { path: 'admin/eventos', component: AdminEventosComponent, canActivate: [adminAuthGuard] },
   { path: '**', component: NotFoundComponent }
 ];

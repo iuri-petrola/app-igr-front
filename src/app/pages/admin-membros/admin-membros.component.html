@@ -1,0 +1,36 @@
+<section class="page">
+  <div class="page-header">
+    <h1>Gestão de membros</h1>
+    <p class="lead">Cadastre e consulte os membros da igreja.</p>
+    <nav class="admin-nav">
+      <a routerLink="/admin/midias" routerLinkActive="active">Mídias</a>
+      <a routerLink="/admin/pedidos" routerLinkActive="active">Pedidos</a>
+      <a routerLink="/admin/eventos" routerLinkActive="active">Eventos</a>
+      <a routerLink="/admin/membros" routerLinkActive="active">Membros</a>
+    </nav>
+    <button type="button" class="secondary" (click)="logout()">Sair</button>
+  </div>
+
+  <div class="admin-grid">
+    <article class="panel">
+      <h2>Novo membro</h2>
+      <form class="form" (ngSubmit)="salvarMembro()">
+        <label>Nome <input [(ngModel)]="membroForm.nome" name="nome" required /></label>
+        <label>Celular com DDD <input [(ngModel)]="membroForm.celular" name="celular" type="tel" required /></label>
+        <label>E-mail <input [(ngModel)]="membroForm.email" name="email" type="email" /></label>
+        <button type="submit">Cadastrar membro</button>
+      </form>
+      <p class="feedback" [class.error]="erroMembro" *ngIf="feedbackMembro">{{ feedbackMembro }}</p>
+
+      <ul class="list users">
+        <li *ngFor="let membro of membros">
+          <div>
+            <strong>{{ membro.nome }}</strong>
+            <span>{{ membro.celular }}</span>
+            <span *ngIf="membro.email">{{ membro.email }}</span>
+          </div>
+        </li>
+      </ul>
+    </article>
+  </div>
+</section>
